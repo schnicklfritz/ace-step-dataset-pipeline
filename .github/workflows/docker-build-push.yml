@@ -7,6 +7,9 @@ on:
       - 'Dockerfile*'
       - 'preprocess.sh'
       - '.dockerignore'
+      - '*.py'
+      - 'requirements*.txt'
+      - '.github/workflows/docker-build-push.yml'
   pull_request:
     branches: [ main ]
 
@@ -48,3 +51,8 @@ jobs:
           ${{ secrets.DOCKERHUB_USERNAME }}/ace-step-dataset-pipeline:acestep-${{ github.sha }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
+    - name: Debug paths
+      run: |
+        echo "Files changed: ${{ github.event.head_commit.message }}"
+        git diff --name-only HEAD~1
+  
